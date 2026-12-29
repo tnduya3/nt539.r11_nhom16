@@ -33,4 +33,4 @@ ip netns exec ns_server ip route add default via 172.31.2.1 dev veth-s
 ip netns exec ns_client ip neigh replace 172.31.1.1 lladdr 02:00:00:00:01:01 dev veth-c nud permanent
 ip netns exec ns_fw ip neigh replace 172.31.2.2 lladdr 02:00:00:00:02:02 dev veth-fw-s nud permanent
 ip netns exec ns_client ping -c 1 -W 1 172.31.2.2 >/dev/null
-echo "[OK 1/5] Sandbox 3 namespace da san sang."
+echo "Sandbox 3 namespaces OK."
