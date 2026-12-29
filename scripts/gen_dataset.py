@@ -120,9 +120,7 @@ def _dedup_eight(base: List[Dict]) -> List[Dict]:
 def build_policies() -> List[Dict]:
     policies: List[Dict] = []
 
-    # -------------------------------------------------------------------------
-    # 1. SIMPLE (25 policies: P01-P25) — mixed VI accented, VI unaccented, EN
-    # -------------------------------------------------------------------------
+    # 1. SIMPLE (25 policies: P01-P25) mixed VI accented, VI unaccented, EN
     simple_specs = [
         ("P01", "DROP", "vi", "10.0.1.0/24", "192.168.10.10", "tcp", 80,
          "Cho phép mạng 10.0.1.0/24 truy cập HTTP (TCP 80) đến máy chủ 192.168.10.10. Chặn các lưu lượng còn lại."),
@@ -178,9 +176,7 @@ def build_policies() -> List[Dict]:
     for pid, dp, lang, src, dst, proto, port, nl in simple_specs:
         policies.append(_mk_policy(pid, "simple", dp, nl, _single_tests(src, dst, proto, port, dp), lang))
 
-    # -------------------------------------------------------------------------
     # 2. MULTI_RULE & MULTI-TIER EXCEPTIONS (35 policies: P26-P60)
-    # -------------------------------------------------------------------------
     # 2a. 10x single-exception on /24 (P26-P35)
     for idx in range(10):
         n = idx + 1
@@ -329,11 +325,9 @@ def build_policies() -> List[Dict]:
             lang = "en"
         policies.append(_mk_policy(pid, "multi_rule", "DROP", nl, tests, lang))
 
-    # -------------------------------------------------------------------------
     # 3. CONFLICT_UPDATE (30 policies: P61-P90)
     #    ZERO hint keywords ("shadowing", "redundancy", "xung dot", "trung lap")
     #    Long realistic background rulesets (up to 10 existing rules)!
-    # -------------------------------------------------------------------------
     def _bg_rules(tag: int, count: int) -> List[str]:
         rules = []
         for k in range(1, count + 1):
@@ -494,9 +488,7 @@ def build_policies() -> List[Dict]:
         ]
         policies.append(_mk_policy(pid, "conflict_update", dp, nl, tests, "vi" if idx % 2 == 0 else "en", existing=bg, conf=[]))
 
-    # -------------------------------------------------------------------------
     # 4. NETWORK_CONTEXT POLICIES (2 policies: P91-P92)
-    # -------------------------------------------------------------------------
     policies.append(_mk_policy(
         "P91",
         "multi_rule",
