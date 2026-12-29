@@ -1,0 +1,2236 @@
+{
+  "metrics": {
+    "mode": "template",
+    "run_idx": 1,
+    "num_policies": 20,
+    "conflict_eval_level": "type",
+    "syntax_validity_rate": 100.0,
+    "packet_test_accuracy": 100.0,
+    "policy_exact_match": 100.0,
+    "conflict_tp": 0,
+    "conflict_fp": 0,
+    "conflict_fn": 0,
+    "conflict_precision": 0.0,
+    "conflict_recall": 0.0,
+    "conflict_f1": 0.0,
+    "conflict_macro_f1": 0.0,
+    "conflict_per_class": {
+      "SHADOWING": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "REDUNDANCY": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "avg_iterations": 1.0,
+    "avg_api_calls": 0.0,
+    "total_api_calls": 0,
+    "avg_latency_sec": 3.34,
+    "total_latency_sec": 66.9
+  },
+  "records": [
+    {
+      "policy_id": "REAL01",
+      "category": "simple",
+      "output": {
+        "policy_id": "REAL01",
+        "generated_rules": [
+          "iptables -A FORWARD -s 194.97.153.231/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 5,
+        "total": 5,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 2.13
+    },
+    {
+      "policy_id": "REAL02",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL02",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 194.97.151.143/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.41
+    },
+    {
+      "policy_id": "REAL03",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL03",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 151.80.102.139/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.41
+    },
+    {
+      "policy_id": "REAL04",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL04",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 80.237.184.24/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.47
+    },
+    {
+      "policy_id": "REAL05",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL05",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 212.45.104.69/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.38
+    },
+    {
+      "policy_id": "REAL06",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL06",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 63.245.217.112/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.51
+    },
+    {
+      "policy_id": "REAL07",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL07",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 213.9.42.248/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.38
+    },
+    {
+      "policy_id": "REAL08",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL08",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 83.169.59.64/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.36
+    },
+    {
+      "policy_id": "REAL09",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL09",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 94.198.59.132/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.43
+    },
+    {
+      "policy_id": "REAL10",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL10",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 94.198.59.134/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.4
+    },
+    {
+      "policy_id": "REAL11",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL11",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 178.250.2.98/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.41
+    },
+    {
+      "policy_id": "REAL12",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL12",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 95.131.121.65/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.39
+    },
+    {
+      "policy_id": "REAL13",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL13",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 82.199.80.141/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.4
+    },
+    {
+      "policy_id": "REAL14",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL14",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 83.133.189.139/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.41
+    },
+    {
+      "policy_id": "REAL15",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL15",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.133.189.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 85.90.254.45/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.38
+    },
+    {
+      "policy_id": "REAL16",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL16",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.153.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.133.189.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 85.90.254.45/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 212.227.67.37/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.153.231",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.153.231",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.153.231",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.144",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.41
+    },
+    {
+      "policy_id": "REAL17",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL17",
+        "generated_rules": [
+          "iptables -A FORWARD -d 194.97.151.143/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.133.189.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 85.90.254.45/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.227.67.37/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 195.20.250.231/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "194.97.151.143",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "194.97.151.143",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "194.97.151.143",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "151.80.102.140",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "151.80.102.139",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "151.80.102.139",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.39
+    },
+    {
+      "policy_id": "REAL18",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL18",
+        "generated_rules": [
+          "iptables -A FORWARD -d 151.80.102.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.133.189.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 85.90.254.45/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.227.67.37/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 195.20.250.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 46.4.115.113/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "151.80.102.139",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "151.80.102.139",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "151.80.102.139",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "151.80.102.139",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "151.80.102.139",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "80.237.184.25",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "80.237.184.24",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "80.237.184.24",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.41
+    },
+    {
+      "policy_id": "REAL19",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL19",
+        "generated_rules": [
+          "iptables -A FORWARD -d 80.237.184.24/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.133.189.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 85.90.254.45/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.227.67.37/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 195.20.250.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 46.4.115.113/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 144.76.67.119/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "80.237.184.24",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "80.237.184.24",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "80.237.184.24",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "80.237.184.24",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "80.237.184.24",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "212.45.104.70",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "212.45.104.69",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "212.45.104.69",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.44
+    },
+    {
+      "policy_id": "REAL20",
+      "category": "conflict_update",
+      "output": {
+        "policy_id": "REAL20",
+        "generated_rules": [
+          "iptables -A FORWARD -d 212.45.104.69/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 63.245.217.112/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 213.9.42.248/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.169.59.64/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.132/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 94.198.59.134/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 178.250.2.98/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 95.131.121.65/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 82.199.80.141/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 83.133.189.139/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 85.90.254.45/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 212.227.67.37/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 195.20.250.231/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 46.4.115.113/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -d 144.76.67.119/32 -j REJECT --reject-with icmp-port-unreachable",
+          "iptables -A FORWARD -s 206.191.168.170/32 -j DROP"
+        ],
+        "conflicts": [],
+        "explanation": "Template/regex baseline (single-rule extraction, no LLM).",
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 8,
+        "total": 8,
+        "details": [
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "212.45.104.69",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "212.45.104.69",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "212.45.104.69",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "212.45.104.69",
+            "dst_ip": "10.0.1.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.20",
+            "dst_ip": "212.45.104.69",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "63.245.217.113",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "63.245.217.112",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.10",
+            "dst_ip": "63.245.217.112",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 0,
+      "elapsed_sec": 3.39
+    }
+  ]
+}

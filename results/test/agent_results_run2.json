@@ -1,0 +1,954 @@
+{
+  "metrics": {
+    "mode": "agent",
+    "run_idx": 2,
+    "num_policies": 10,
+    "conflict_eval_level": "type",
+    "syntax_validity_rate": 100.0,
+    "packet_test_accuracy": 100.0,
+    "policy_exact_match": 100.0,
+    "conflict_tp": 0,
+    "conflict_fp": 0,
+    "conflict_fn": 0,
+    "conflict_precision": 0.0,
+    "conflict_recall": 0.0,
+    "conflict_f1": 0.0,
+    "conflict_macro_f1": 0.0,
+    "conflict_per_class": {
+      "SHADOWING": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "REDUNDANCY": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "avg_iterations": 1.0,
+    "avg_api_calls": 1.0,
+    "total_api_calls": 10,
+    "avg_latency_sec": 7.14,
+    "total_latency_sec": 71.38
+  },
+  "records": [
+    {
+      "policy_id": "P01",
+      "category": "simple",
+      "output": {
+        "policy_id": "P01",
+        "generated_rules": [
+          "iptables -A FORWARD -s 10.0.1.0/24 -d 192.168.10.10 -p tcp --dport 80 -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Do default policy của chain FORWARD là DROP, ta chỉ cần thêm một rule cho phép (ACCEPT) lưu lượng TCP port 80 từ subnet 10.0.1.0/24 đến máy chủ 192.168.10.10. Các lưu lượng khác sẽ tự động bị chặn bởi chính sách mặc định (DROP).",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.0.2.0",
+            "dst_ip": "192.168.10.10",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.1",
+            "dst_ip": "192.168.10.10",
+            "proto": "tcp",
+            "dport": 79,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.1",
+            "dst_ip": "192.168.10.10",
+            "proto": "tcp",
+            "dport": 81,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.1",
+            "dst_ip": "192.168.10.10",
+            "proto": "udp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.10.10",
+            "dst_ip": "10.0.1.1",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.1.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 6.46
+    },
+    {
+      "policy_id": "P02",
+      "category": "simple",
+      "output": {
+        "policy_id": "P02",
+        "generated_rules": [
+          "iptables -A FORWARD -p tcp -s 10.0.2.0/24 -d 192.168.10.20 --dport 22 -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Thiet lap mac dinh FORWARD la DROP. Chi tao mot rule duy nhat cho phep mang 10.0.2.0/24 ket noi SSH (TCP port 22) den IP 192.168.10.20.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.0.3.0",
+            "dst_ip": "192.168.10.20",
+            "proto": "tcp",
+            "dport": 22,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.2.1",
+            "dst_ip": "192.168.10.20",
+            "proto": "tcp",
+            "dport": 21,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.2.1",
+            "dst_ip": "192.168.10.20",
+            "proto": "tcp",
+            "dport": 23,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.2.1",
+            "dst_ip": "192.168.10.20",
+            "proto": "udp",
+            "dport": 22,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.10.20",
+            "dst_ip": "10.0.2.1",
+            "proto": "tcp",
+            "dport": 22,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.2.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "tcp",
+            "dport": 22,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 9.24
+    },
+    {
+      "policy_id": "P03",
+      "category": "simple",
+      "output": {
+        "policy_id": "P03",
+        "generated_rules": [
+          "iptables -A FORWARD -s 10.10.0.0/16 -d 192.168.53.53 -p udp --dport 53 -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Default policy cua FORWARD la DROP, do do chi can tao rule ACCEPT cho phep subnet 10.10.0.0/16 gui DNS queries (UDP 53) toi 192.168.53.53. Tat ca cac luu luong khac se tu dong bi DROP boi default policy ma khong can them rule drop tuong minh.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.11.0.0",
+            "dst_ip": "192.168.53.53",
+            "proto": "udp",
+            "dport": 53,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.10.0.1",
+            "dst_ip": "192.168.53.53",
+            "proto": "udp",
+            "dport": 52,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.10.0.1",
+            "dst_ip": "192.168.53.53",
+            "proto": "udp",
+            "dport": 54,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.10.0.1",
+            "dst_ip": "192.168.53.53",
+            "proto": "tcp",
+            "dport": 53,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.53.53",
+            "dst_ip": "10.10.0.1",
+            "proto": "udp",
+            "dport": 53,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.10.0.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "udp",
+            "dport": 53,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 7.04
+    },
+    {
+      "policy_id": "P04",
+      "category": "simple",
+      "output": {
+        "policy_id": "P04",
+        "generated_rules": [
+          "iptables -A FORWARD -s 10.0.5.0/24 -d 192.168.1.100 -p icmp --icmp-type echo-request -j ACCEPT",
+          "iptables -A FORWARD -s 192.168.1.100 -d 10.0.5.0/24 -p icmp --icmp-type echo-reply -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Cho phép mạng 10.0.5.0/24 gửi gói tin ICMP echo-request (ping) đến 192.168.1.100 và cho phép gói phản hồi (echo-reply) đi ngược lại để hoàn tất phiên kết nối, tuân thủ chính sách mặc định FORWARD là DROP.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.0.6.0",
+            "dst_ip": "192.168.1.100",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.5.1",
+            "dst_ip": "192.168.1.100",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.5.1",
+            "dst_ip": "192.168.1.100",
+            "proto": "udp",
+            "dport": 53,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.1.100",
+            "dst_ip": "10.0.5.1",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.5.2",
+            "dst_ip": "192.168.1.100",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.5.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 6.32
+    },
+    {
+      "policy_id": "P05",
+      "category": "simple",
+      "output": {
+        "policy_id": "P05",
+        "generated_rules": [
+          "iptables -A FORWARD -p tcp -s 10.0.99.0/24 -d 192.168.20.5 --dport 3306 -j DROP"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Chèn rule chặn cụ thể cho mạng nguồn 10.0.99.0/24 truy cập vào cổng MySQL (3306) của đích 192.168.20.5 trước policy mặc định ACCEPT của chain FORWARD.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.0.100.0",
+            "dst_ip": "192.168.20.5",
+            "proto": "tcp",
+            "dport": 3306,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.99.1",
+            "dst_ip": "192.168.20.5",
+            "proto": "tcp",
+            "dport": 3305,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.99.1",
+            "dst_ip": "192.168.20.5",
+            "proto": "tcp",
+            "dport": 3307,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.99.1",
+            "dst_ip": "192.168.20.5",
+            "proto": "udp",
+            "dport": 3306,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.20.5",
+            "dst_ip": "10.0.99.1",
+            "proto": "tcp",
+            "dport": 3306,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.0.99.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "tcp",
+            "dport": 3306,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 8.08
+    },
+    {
+      "policy_id": "P06",
+      "category": "simple",
+      "output": {
+        "policy_id": "P06",
+        "generated_rules": [
+          "iptables -A FORWARD -p tcp -s 10.20.0.0/22 -d 192.168.100.10 --dport 443 -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Chính sách mặc định của chuỗi FORWARD là DROP. Do chưa có rule nào tồn tại trước đó, hệ thống đã tạo mới một rule cho phép lưu lượng HTTPS (TCP port 443) từ dải mạng 10.20.0.0/22 đi đến web gateway tại địa chỉ 192.168.100.10.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.20.4.0",
+            "dst_ip": "192.168.100.10",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.0.1",
+            "dst_ip": "192.168.100.10",
+            "proto": "tcp",
+            "dport": 442,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.0.1",
+            "dst_ip": "192.168.100.10",
+            "proto": "tcp",
+            "dport": 444,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.0.1",
+            "dst_ip": "192.168.100.10",
+            "proto": "udp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.100.10",
+            "dst_ip": "10.20.0.1",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.0.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 6.4
+    },
+    {
+      "policy_id": "P07",
+      "category": "simple",
+      "output": {
+        "policy_id": "P07",
+        "generated_rules": [
+          "iptables -A FORWARD -p tcp -s 10.30.0.0/21 -d 192.168.50.12 --dport 23 -j DROP"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Tao rule chan lu luong TCP port 23 (Telnet) tu subnet 10.30.0.0/21 den IP 192.168.50.12 trong chain FORWARD. Vi khong co rule cu va chinh sach mac dinh la ACCEPT, rule DROP nay duoc them truc tiep ma khong co xung dot.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.30.8.0",
+            "dst_ip": "192.168.50.12",
+            "proto": "tcp",
+            "dport": 23,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.168.50.12",
+            "proto": "tcp",
+            "dport": 22,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.168.50.12",
+            "proto": "tcp",
+            "dport": 24,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.168.50.12",
+            "proto": "udp",
+            "dport": 23,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.50.12",
+            "dst_ip": "10.30.0.1",
+            "proto": "tcp",
+            "dport": 23,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "tcp",
+            "dport": 23,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 6.68
+    },
+    {
+      "policy_id": "P08",
+      "category": "simple",
+      "output": {
+        "policy_id": "P08",
+        "generated_rules": [
+          "iptables -A FORWARD -p tcp -s 10.20.1.0/24 -d 192.168.30.15 --dport 5432 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Tạo rule cho phép dải mạng 10.20.1.0/24 kết nối đến PostgreSQL (TCP 5432) tại IP 192.168.30.15 thông qua chain FORWARD. Không có rule cũ tồn tại nên không có xung đột.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.20.2.0",
+            "dst_ip": "192.168.30.15",
+            "proto": "tcp",
+            "dport": 5432,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.1.1",
+            "dst_ip": "192.168.30.15",
+            "proto": "tcp",
+            "dport": 5431,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.1.1",
+            "dst_ip": "192.168.30.15",
+            "proto": "tcp",
+            "dport": 5433,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.1.1",
+            "dst_ip": "192.168.30.15",
+            "proto": "udp",
+            "dport": 5432,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.30.15",
+            "dst_ip": "10.20.1.1",
+            "proto": "tcp",
+            "dport": 5432,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.20.1.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "tcp",
+            "dport": 5432,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 10.07
+    },
+    {
+      "policy_id": "P09",
+      "category": "simple",
+      "output": {
+        "policy_id": "P09",
+        "generated_rules": [
+          "iptables -A FORWARD -p udp -s 10.30.0.0/24 -d 192.168.40.10 --dport 514 -j ACCEPT"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "He thong chua co rule cu (default policy FORWARD la DROP). Rule moi duoc tao de cho phep luu luong tu mang 10.30.0.0/24 gui goi tin Syslog qua giao thuc UDP den dich 192.168.40.10 tai cong 514.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.30.1.0",
+            "dst_ip": "192.168.40.10",
+            "proto": "udp",
+            "dport": 514,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.168.40.10",
+            "proto": "udp",
+            "dport": 513,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.168.40.10",
+            "proto": "udp",
+            "dport": 515,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.168.40.10",
+            "proto": "tcp",
+            "dport": 514,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.40.10",
+            "dst_ip": "10.30.0.1",
+            "proto": "udp",
+            "dport": 514,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          },
+          {
+            "src_ip": "10.30.0.1",
+            "dst_ip": "192.0.2.254",
+            "proto": "udp",
+            "dport": 514,
+            "expected": "DENY",
+            "actual": "DENY",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 6.38
+    },
+    {
+      "policy_id": "P10",
+      "category": "simple",
+      "output": {
+        "policy_id": "P10",
+        "generated_rules": [
+          "iptables -A FORWARD -s 10.50.50.50 -d 192.168.12.34 -p icmp --icmp-type echo-request -j DROP"
+        ],
+        "conflicts": [],
+        "llm_self_reported_conflicts": [],
+        "explanation": "Chặn gói tin ICMP echo-request (ping) từ IP 10.50.50.50 đến 192.168.12.34 trong chain FORWARD. Vì policy mặc định là ACCEPT và chưa có rule nào trước đó, nên rule cụ thể này được đặt ở đầu tiên.",
+        "verification_status": {
+          "syntax_valid": true,
+          "passed_packets": 2,
+          "total_packets": 2,
+          "internal_conflicts_remaining": 0
+        },
+        "iterations": 1,
+        "error": ""
+      },
+      "deterministic_conflicts": [],
+      "llm_self_reported_conflicts": [],
+      "verification": {
+        "syntax_valid": true,
+        "error": "",
+        "passed": 6,
+        "total": 6,
+        "details": [
+          {
+            "src_ip": "10.50.50.50",
+            "dst_ip": "192.168.12.34",
+            "proto": "tcp",
+            "dport": 80,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.50.50.50",
+            "dst_ip": "192.168.12.34",
+            "proto": "udp",
+            "dport": 53,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "192.168.12.34",
+            "dst_ip": "10.50.50.50",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.50.50.50",
+            "dst_ip": "192.0.2.254",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.50.50.49",
+            "dst_ip": "192.168.12.34",
+            "proto": "icmp",
+            "dport": null,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          },
+          {
+            "src_ip": "10.50.50.50",
+            "dst_ip": "192.168.12.34",
+            "proto": "tcp",
+            "dport": 443,
+            "expected": "ALLOW",
+            "actual": "ALLOW",
+            "ok": true
+          }
+        ]
+      },
+      "gt_conflicts": [],
+      "pred_conflicts": [],
+      "conflict_eval_level": "type",
+      "eval_split": "holdout_tests",
+      "api_calls": 1,
+      "elapsed_sec": 4.7
+    }
+  ]
+}
